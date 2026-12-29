@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoriaVerse – Quiz sul Medioevo</title>
+<style>
+:root{--ink:#f8efd9;--gold:#f6c65b;--panel:#282b40;--panel2:#343750;--muted:#c5c4ce;--green:#78d6a0;--red:#ff8b87}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% 0%,#596078 0,#293047 42%,#171c2b 100%);padding:22px}
+.layout{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px;align-items:start}.wrap{max-width:none;margin:0}.side{position:sticky;top:14px;display:grid;gap:14px}.sidebox{background:#282b40;border:1px solid #555a73;border-radius:16px;padding:14px;box-shadow:0 8px 22px #10152277;overflow:hidden}.sidebox h3{font-size:17px;margin:0 0 10px;color:#ffdc7e}.sidebox img{display:block;width:100%;aspect-ratio:16/10;min-height:250px;object-fit:cover;border-radius:10px}.sidecaption{font-size:13px;color:#d8d3c9;line-height:1.4;margin-top:8px}.videoFrame{width:100%;aspect-ratio:16/9;min-height:220px;border:0;border-radius:9px;display:block;background:#111}.videolink{font-size:13px;color:#ffdc7e;display:block;margin-top:8px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.brand{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:.3px}.brand span{color:var(--gold)}
+.coins{background:#171c2b;border:2px solid #80652d;border-radius:16px;padding:10px 16px;font-weight:850;font-size:19px;color:#ffdc7e;box-shadow:0 5px 0 #111522}
+.hero{background:linear-gradient(135deg,#49445a,#30354e);border:1px solid #777087;border-radius:22px;padding:24px;box-shadow:0 12px 30px #10152288;margin-bottom:18px}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px}.hero p{color:#e0d9ce;margin:0;line-height:1.55}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{background:#20263a;border:1px solid #596078;border-radius:12px;padding:9px 13px;color:#e8e4dc;font-weight:700}
+.card{background:var(--panel);border:1px solid #555a73;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 30px #10152288}
+.progressline{height:10px;background:#171c2b;border-radius:20px;overflow:hidden;margin:12px 0 22px}.progress{height:100%;width:0;background:linear-gradient(90deg,#d89b37,#ffdc7e);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:750;gap:12px}
+.question{font-size:clamp(21px,3vw,27px);line-height:1.35;margin:14px 0 22px;font-weight:800}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{border:2px solid #555a73;background:var(--panel2);color:var(--ink);border-radius:14px;padding:16px;text-align:left;font-size:16px;font-weight:700;cursor:pointer;min-height:66px;transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px);background:#41455f}.answer:disabled{cursor:default;opacity:1}
+.answer.correct{border-color:var(--green);background:#244a3c}.answer.wrong{border-color:var(--red);background:#56343c}
+.feedback{margin-top:16px;padding:14px;border-radius:12px;background:#20263a;line-height:1.5;display:none}.feedback.show{display:block}.feedback.good{border-left:5px solid var(--green)}.feedback.bad{border-left:5px solid var(--red)}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+button.primary{border:0;border-radius:13px;padding:13px 20px;background:var(--gold);color:#292437;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #9c7027}
+button.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.small{color:var(--muted);font-size:13px}.hidden{display:none!important}
+.result{text-align:center}.bigcoin{font-size:54px;margin:12px}.result h2{font-size:30px;margin:8px}.result p{color:#ddd7cb;line-height:1.6}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.wrap{max-width:none}.side{position:static;grid-template-columns:1fr}.sidebox img{aspect-ratio:16/9;min-height:220px}}@media(max-width:600px){body{padding:12px}.answers{grid-template-columns:1fr}.hero{padding:19px}.answer{min-height:56px}.sidebox{padding:10px}.sidebox img{min-height:190px}}
+
+.features h2{margin:0 0 14px}.featuregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.featurebox{background:var(--panel2);border:1px solid #555a73;border-radius:14px;padding:14px;min-width:0}
+.featurebox h3{margin:0 0 7px;font-size:17px}.featurebox p{font-size:13px;color:var(--muted);line-height:1.45;margin:6px 0 10px}
+.featurebox select{width:100%;padding:10px;border-radius:10px;background:#20263a;color:var(--ink);border:1px solid #69708b;margin:4px 0 10px}
+.featurebox button.primary{font-size:13px;padding:10px 12px;box-shadow:none}
+.trophies{display:flex;flex-wrap:wrap;gap:6px}.trophy{background:#3a3447;border:1px solid #8a7548;padding:5px 8px;border-radius:9px;font-size:12px}
+.shopitem{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0;padding:7px;background:#252b40;border-radius:9px;font-size:12px}
+.shopitem button{padding:6px 8px;border:0;border-radius:8px;background:var(--gold);font-weight:800;cursor:pointer}
+@media(max-width:600px){.featuregrid{grid-template-columns:1fr}}
+#loadingOverlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:#101522eF;backdrop-filter:blur(5px)}
+#loadingOverlay.show{display:flex}
+.loadingCard{width:min(440px,100%);padding:28px 22px;text-align:center;background:linear-gradient(145deg,#303650,#22283d);border:1px solid #8a7958;border-radius:20px;box-shadow:0 18px 60px #0008;animation:cardPop .45s ease-out both}
+.loadingIcon{font-size:48px;display:inline-block;margin-bottom:12px;filter:drop-shadow(0 5px 8px #0006);animation:bookFloat 1.15s ease-in-out infinite}
+.loadingCard h2{margin:0 0 10px;color:#ffdc7e;font-size:clamp(20px,5vw,27px);animation:textGlow 1.6s ease-in-out infinite alternate}
+.loadingCard p{margin:0 0 18px;color:#e5dfd3}
+.loadingTrack{height:12px;overflow:hidden;border-radius:99px;background:#171c2b;border:1px solid #5b5364}
+.loadingTrack span{display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#d89b37,#ffdc7e,#fff0b7);animation:loadingMove 1.05s ease-in-out infinite alternate}
+@keyframes loadingMove{from{transform:translateX(-5%)}to{transform:translateX(175%)}}
+@keyframes bookFloat{0%,100%{transform:translateY(0) rotate(-5deg) scale(1)}50%{transform:translateY(-9px) rotate(5deg) scale(1.08)}}
+@keyframes textGlow{from{text-shadow:0 0 2px #f6c65b55}to{text-shadow:0 0 13px #f6c65b}}
+@keyframes cardPop{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+</style>
+</head>
+<body>
+<div id="loadingOverlay" role="status" aria-live="polite">
+  <div class="loadingCard">
+    <div class="loadingIcon" aria-hidden="true">📜</div>
+    <h2>Generazione Domande in corso...</h2>
+    <p>Stiamo mescolando le domande per preparare il tuo quiz!</p>
+    <div class="loadingTrack"><span></span></div>
+  </div>
+</div>
+<div class="layout">
+<div class="wrap">
+  <header class="top">
+    <div class="brand">⚔️ Storia<span>Verse</span></div>
+    <div class="coins">🪙 <span id="coinCount">0</span> monete</div>
+  </header>
+  <section class="hero">
+    <h1>La grande avventura del Medioevo</h1>
+    <p>Rispondi a 40 domande di storia, dalla caduta dell’Impero romano alla nascita dei Comuni. Ogni risposta corretta ti fa guadagnare monete: scegli il livello di difficoltà!</p>
+    <div class="stats">
+      <div class="pill">📜 40 domande</div><div class="pill">🪙 +10 monete per risposta giusta</div><div class="pill">🎓 Livello: prima media</div>
+    </div>
+  </section>
+  <section class="card features" id="features">
+    <h2>🏰 Il tuo regno medievale</h2>
+    <div class="featuregrid">
+      <div class="featurebox"><h3>🛍️ Negozio delle monete</h3><p>Spendi le monete per sbloccare premi.</p><div id="shopItems"></div></div>
+      <div class="featurebox"><h3>🏅 Trofei e medaglie</h3><p id="trophyText">I tuoi trofei appariranno qui.</p><div id="trophyList" class="trophies"></div></div>
+      <div class="featurebox"><h3>🎯 Missione giornaliera</h3><p id="dailyText">Rispondi correttamente a 5 domande oggi.</p><div class="progressline"><div class="progress" id="dailyProgress"></div></div></div>
+      <div class="featurebox"><h3>📚 Modalità ripasso</h3><p id="reviewText">Qui trovi le domande a cui hai risposto male.</p><button class="primary" id="reviewBtn" disabled>Ripassa gli errori (0)</button></div>
+      <div class="featurebox"><h3>🧭 Nuove categorie</h3><p>Allenati su un argomento specifico, senza sostituire il quiz completo.</p><select id="categorySelect"><option value="all">Tutte le 40 domande</option><option value="Alto Medioevo">Alto Medioevo</option><option value="Feudalesimo e castelli">Feudalesimo e castelli</option><option value="Vita quotidiana e cultura">Vita quotidiana e cultura</option><option value="Città e commerci">Città e commerci</option><option value="Religioni e imperi">Religioni e imperi</option><option value="Crociate e crisi">Crociate e crisi</option></select><button class="primary" id="categoryBtn">Allenati sulla categoria →</button></div>
+      <div class="featurebox"><h3>🎚️ Livelli di difficoltà</h3><p>La difficoltà cambia il premio per risposta corretta.</p><select id="difficulty"><option value="easy">Facile · 5 monete</option><option value="normal" selected>Normale · 10 monete</option><option value="hard">Difficile · 15 monete</option></select><p class="small">Le 40 domande restano le stesse.</p></div>
+      <div class="featurebox"><h3>📊 Classifica personale</h3><p id="bestScore">Il tuo record: non ancora registrato.</p><p class="small">Il record resta salvato su questo dispositivo.</p></div>
+      <div class="featurebox"><h3>⚔️ Sfida finale</h3><p>10 domande scelte dal quiz, con premio da 15 monete per risposta corretta.</p><button class="primary" id="challengeBtn">Inizia la sfida finale →</button></div>
+    </div>
+  </section>
+  <main class="card" id="quiz">
+    <div class="qmeta"><span id="counter">DOMANDA 1 DI 40</span><span id="score">0 risposte corrette</span></div>
+    <div class="progressline"><div class="progress" id="progress"></div></div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions"><span class="small" id="hint">Scegli una risposta.</span><button class="primary" id="next" disabled>Prossima domanda →</button></div>
+  </main>
+  <section class="card result hidden" id="result">
+    <div class="bigcoin">🏆 🪙</div><h2>Hai completato il viaggio!</h2>
+    <p id="resultText"></p><button class="primary" onclick="restart()">Ricomincia il quiz</button>
+  </section>
+</div>
+<aside class="side" aria-label="Immagini e video sul Medioevo">
+  <section class="sidebox">
+    <h3>🖼️ Una finestra sul Medioevo</h3>
+    <img id="medievalImage" src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Chaucer_knight.jpg" alt="Castello medievale" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85';">
+    <div class="sidecaption" id="imageCaption">Immagini storiche da Wikimedia Commons. Cambiano ogni 20 secondi.</div>
+    <a class="videolink" href="https://commons.wikimedia.org/wiki/Category:Medieval_miniatures" target="_blank" rel="noopener">Fonte immagini: Wikimedia Commons ↗</a>
+  </section>
+  <section class="sidebox">
+    <h3 id="videoTitle">▶️ Video: il Medioevo</h3>
+    <iframe id="medievalVideo" class="videoFrame" src="https://www.youtube.com/embed/IrBbq7U9LZA?rel=0&playsinline=1" title="Il Medioevo per bambini - 5 cose da sapere" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <a class="videolink" id="videoLink" href="https://www.youtube.com/watch?v=IrBbq7U9LZA" target="_blank" rel="noopener">Se il video non parte, aprilo su YouTube ↗</a>
+    <div class="sidecaption">Il video cambia ogni 40 secondi. Se il browser blocca il lettore incorporato, usa il link qui sopra per riprodurlo su YouTube.</div>
+  </section>
+</aside>
+</div>
+<script>
+const medievalGallery = [
+  {src:"https://upload.wikimedia.org/wikipedia/commons/b/b4/Chaucer_knight.jpg",alt:"Miniatura medievale del Cavaliere di Chaucer",caption:"Una miniatura del XIV secolo dal manoscritto dei Racconti di Canterbury."},
+  {src:"https://upload.wikimedia.org/wikipedia/commons/4/45/Westminster_Knight.jpg",alt:"Cavaliere medievale dal Salterio di Westminster",caption:"Un cavaliere del XIII secolo, raffigurato nel Salterio di Westminster."},
+  {src:"https://upload.wikimedia.org/wikipedia/commons/b/bb/Knights_in_Combat_01.jpg",alt:"Cavalieri medievali in combattimento",caption:"Una scena di combattimento tratta da un manoscritto del XIV secolo."},
+  {src:"https://upload.wikimedia.org/wikipedia/commons/2/2a/BnF_12559%2C_folio_127r.jpg",alt:"Miniatura medievale con Riccardo Cuor di Leone e cavalieri",caption:"Una miniatura del 1394 con Riccardo Cuor di Leone e i suoi cavalieri."}
+];
+let galleryIndex=0;
+setInterval(()=>{
+  galleryIndex=(galleryIndex+1)%medievalGallery.length;
+  const img=document.getElementById("medievalImage");
+  const cap=document.getElementById("imageCaption");
+  if(img){
+    img.onerror = () => {
+      galleryIndex = (galleryIndex + 1) % medievalGallery.length;
+      img.onerror = null;
+      img.src = medievalGallery[galleryIndex].src;
+      img.alt = medievalGallery[galleryIndex].alt;
+      if(cap) cap.textContent = medievalGallery[galleryIndex].caption+" (immagine alternativa)";
+    };
+    img.src=medievalGallery[galleryIndex].src;
+    img.alt=medievalGallery[galleryIndex].alt;
+  }
+  if(cap)cap.textContent=medievalGallery[galleryIndex].caption+" (cambia ogni 20 secondi)";
+},20000);
+
+const medievalVideos = [
+  {id:"IrBbq7U9LZA", title:"▶️ Video: il Medioevo", label:"Il Medioevo per bambini - 5 cose da sapere"},
+  {id:"qfO-nf-RXJg", start:1625, title:"🏰 Video: il Medioevo nella storia", label:"Raccolta di storia per bambini – sezione Medioevo"}
+];
+let videoIndex = 0;
+setInterval(() => {
+  videoIndex = (videoIndex + 1) % medievalVideos.length;
+  const video = medievalVideos[videoIndex];
+  const frame = document.getElementById("medievalVideo");
+  const title = document.getElementById("videoTitle");
+  const link = document.getElementById("videoLink");
+  if (frame) { frame.src = "https://www.youtube.com/embed/" + video.id + "?rel=0&playsinline=1" + (video.start ? "&start=" + video.start : ""); frame.title = video.label; }
+  if (title) title.textContent = video.title;
+  if (link) { link.href = "https://www.youtube.com/watch?v=" + video.id + (video.start ? "&t=" + video.start + "s" : ""); link.textContent = "▶️ Se il video non parte qui, guardalo su YouTube"; }
+},40000);
+document.getElementById("medievalVideo").addEventListener("error", () => {
+  const link = document.getElementById("videoLink");
+  if (link) link.textContent = "Il video non si può incorporare? Aprilo su YouTube ↗";
+});
+
+const questions = [
+{q:"In quale anno cadde l’Impero romano d’Occidente?",a:["476 d.C.","395 d.C.","800 d.C.","1492 d.C."],c:0,e:"Nel 476 d.C. il capo germanico Odoacre depose l’ultimo imperatore romano d’Occidente."},
+{q:"Chi era Carlo Magno?",a:["Un re dei Franchi","Un imperatore bizantino","Un papa","Un vichingo"],c:0,e:"Carlo Magno fu re dei Franchi e conquistò un vasto territorio in Europa."},
+{q:"In quale anno Carlo Magno fu incoronato imperatore?",a:["476","800","1000","1096"],c:1,e:"Papa Leone III incoronò Carlo Magno imperatore nell’800, a Roma."},
+{q:"Come si chiamava il popolo guidato da Carlo Magno?",a:["Franchi","Greci","Egizi","Maya"],c:0,e:"I Franchi erano un popolo germanico che costruì un potente regno nell’Europa occidentale."},
+{q:"Che cos’era il feudalesimo?",a:["Un sistema di rapporti basato su terre e fedeltà","Una forma di voto per tutti","Un tipo di commercio marittimo","Una religione"],c:0,e:"Nel feudalesimo un signore concedeva terre o diritti in cambio di fedeltà e servizi."},
+{q:"Come si chiamava la terra concessa da un signore a un vassallo?",a:["Feudo","Comune","Contea romana","Borgo"],c:0,e:"Il feudo era una concessione di terre, rendite o diritti legata a un rapporto di fedeltà."},
+{q:"Chi erano i vassalli?",a:["Uomini legati a un signore da un patto di fedeltà","Mercanti stranieri","Contadini senza terra","Monaci copisti"],c:0,e:"I vassalli promettevano fedeltà e aiuto al signore che concedeva loro un feudo."},
+{q:"Qual era una funzione importante del castello medievale?",a:["Difesa e controllo del territorio","Fabbricare libri stampati","Ospitare aeroporti","Coltivare riso in grandi serre"],c:0,e:"Il castello era una residenza fortificata e serviva anche a difendere e controllare il territorio."},
+{q:"Chi lavorava soprattutto la terra nelle campagne medievali?",a:["Contadini","Cavalieri","Mercanti","Notai"],c:0,e:"La maggior parte della popolazione viveva in campagna e lavorava nei campi."},
+{q:"Che cosa dovevano spesso ai signori i contadini?",a:["Lavoro, prodotti o pagamenti","Servizio da astronauti","Voti alle elezioni","Libri stampati"],c:0,e:"I contadini potevano dover pagare canoni, consegnare prodotti o svolgere giornate di lavoro."},
+{q:"Qual era il ruolo principale dei monasteri?",a:["Preghiera, lavoro e conservazione della cultura","Solo addestramento dei cavalieri","Costruzione di navi da guerra","Organizzazione di tornei"],c:0,e:"Nei monasteri i monaci pregavano, lavoravano e spesso copiavano e conservavano manoscritti."},
+{q:"Come si chiamavano i libri scritti a mano nel Medioevo?",a:["Manoscritti","Giornali","Fumetti","Atlanti digitali"],c:0,e:"Prima della stampa a caratteri mobili, i libri venivano copiati a mano."},
+{q:"Quale lingua era usata spesso dalla Chiesa e dagli studiosi dell’Europa occidentale?",a:["Latino","Cinese","Azteco","Giapponese"],c:0,e:"Il latino rimase una lingua importante della Chiesa, della cultura e degli studi."},
+{q:"Che cosa erano i comuni medievali?",a:["Città che si organizzarono con proprie istituzioni","Castelli isolati","Monasteri di montagna","Regni dell’antico Egitto"],c:0,e:"In molte città gli abitanti ottennero forme di autogoverno e crearono istituzioni comunali."},
+{q:"Quale attività rese importanti molte città medievali?",a:["Artigianato e commercio","Estrazione di petrolio","Produzione di automobili","Viaggi nello spazio"],c:0,e:"Botteghe, mercati e scambi favorirono la crescita di molte città."},
+{q:"Chi erano gli artigiani?",a:["Persone che producevano oggetti con il proprio lavoro","Solo soldati a cavallo","Funzionari del re","Contadini che non lavoravano"],c:0,e:"Fabbri, tessitori, calzolai e altri artigiani realizzavano prodotti nelle botteghe."},
+{q:"Che cos’era una corporazione medievale?",a:["Un’associazione di persone dello stesso mestiere","Un esercito di cavalieri","Una famiglia reale","Una tassa sul raccolto"],c:0,e:"Le corporazioni regolavano spesso il mestiere, la qualità dei prodotti e la formazione degli apprendisti."},
+{q:"Quale grande religione si diffuse nella penisola arabica nel VII secolo?",a:["Islam","Buddismo","Cristianesimo ortodosso","Induismo"],c:0,e:"L’Islam nacque nel VII secolo nella penisola arabica e si diffuse in molte regioni."},
+{q:"Come si chiama il testo sacro dell’Islam?",a:["Corano","Bibbia","Torah","Iliade"],c:0,e:"Il Corano è il testo sacro dell’Islam."},
+{q:"Quale città era un importante centro dell’Impero bizantino?",a:["Costantinopoli","Londra","Parigi","Lisbona"],c:0,e:"Costantinopoli, oggi Istanbul, era la capitale dell’Impero bizantino."},
+{q:"Quale imperatore bizantino fece raccogliere e riordinare le leggi romane?",a:["Giustiniano","Nerone","Carlo Martello","Federico Barbarossa"],c:0,e:"Giustiniano promosse una grande raccolta di leggi romane, nota come Corpus iuris civilis."},
+{q:"Chi erano i vichinghi?",a:["Popoli navigatori della Scandinavia","Abitanti dell’antica Grecia","Soldati dell’Impero romano","Monaci irlandesi"],c:0,e:"I vichinghi provenivano dalla Scandinavia ed erano navigatori, commercianti ed esploratori."},
+{q:"Che cosa favorì la crescita delle città dopo il Mille?",a:["Aumento della produzione agricola e dei commerci","Scomparsa di ogni mercato","Fine dell’artigianato","Abbandono delle campagne da parte di tutti"],c:0,e:"Miglioramenti agricoli e maggiore disponibilità di prodotti contribuirono alla crescita di mercati e città."},
+{q:"Quale innovazione agricola aiutò a lavorare meglio i terreni pesanti?",a:["Aratro pesante","Motore a vapore","Trattore","Mietitrebbia"],c:0,e:"L’aratro pesante, con versoio, era più adatto a rivoltare alcuni terreni dell’Europa settentrionale."},
+{q:"Che cos’era la rotazione triennale?",a:["Dividere i campi in tre parti con coltivazioni alternate","Raccogliere ogni tre giorni","Cambiare villaggio ogni anno","Coltivare sempre lo stesso campo senza pause"],c:0,e:"Con la rotazione triennale una parte del terreno restava a maggese, mentre le altre venivano coltivate."},
+{q:"Che cosa indicava il termine 'maggese'?",a:["Un terreno lasciato temporaneamente a riposo","Un tipo di castello","Una tassa sul mercato","Una nave mercantile"],c:0,e:"Il maggese era una parte del campo lasciata a riposo per un periodo, secondo il sistema di rotazione."},
+{q:"Che cosa furono le Crociate?",a:["Spedizioni armate promosse dai cristiani verso la Terra Santa","Viaggi scientifici in America","Guerre tra città greche antiche","Migrazioni dei vichinghi in Asia"],c:0,e:"Le Crociate furono spedizioni militari, soprattutto tra XI e XIII secolo, dirette anche verso la Terra Santa."},
+{q:"In quale secolo iniziò la prima Crociata?",a:["XI secolo","VIII secolo","XIV secolo","XVI secolo"],c:0,e:"La prima Crociata iniziò nel 1096, alla fine dell’XI secolo."},
+{q:"Che cos’era la Terra Santa per i cristiani medievali?",a:["Una regione legata alla vita di Gesù","La capitale dei Franchi","Un’isola nell’Atlantico","Il territorio dei vichinghi"],c:0,e:"La Terra Santa comprende luoghi importanti per la tradizione cristiana, tra cui Gerusalemme."},
+{q:"Quale malattia causò una terribile epidemia in Europa nel Trecento?",a:["Peste","Vaiolo bovino","Scorbuto","Influenza stagionale"],c:0,e:"La peste nera colpì duramente l’Europa a partire dal 1347."},
+{q:"In quale secolo arrivò in Europa la grande epidemia della peste nera?",a:["XIV secolo","X secolo","XII secolo","XVII secolo"],c:0,e:"La grande epidemia della peste nera si diffuse in Europa dal 1347, nel XIV secolo."},
+{q:"Quale animale era spesso presente nelle città medievali e poteva contribuire alla diffusione della peste tramite le pulci?",a:["Ratto","Cavallo","Pecora","Mucca"],c:0,e:"Le pulci infette, spesso associate ai roditori, ebbero un ruolo nella diffusione della peste."},
+{q:"Che cosa significa che una società è prevalentemente agricola?",a:["Che molte persone vivono del lavoro dei campi","Che tutti lavorano nelle miniere","Che il commercio non esiste","Che la popolazione vive solo in città"],c:0,e:"In una società agricola, coltivazione e allevamento sono attività fondamentali per la vita economica."},
+{q:"Chi era il papa nel Medioevo?",a:["Il capo della Chiesa cattolica","Il capo di ogni comune","Il comandante di tutti i mercanti","Il re dei Franchi"],c:0,e:"Il papa era il vescovo di Roma e il capo della Chiesa cattolica."},
+{q:"Che cosa faceva un vescovo?",a:["Guidava una diocesi","Governava tutti i castelli d’Europa","Era sempre un contadino","Comandava le corporazioni"],c:0,e:"Il vescovo era responsabile di una diocesi, un territorio della Chiesa."},
+{q:"Quale edificio era il centro religioso di una città medievale?",a:["Cattedrale","Arena sportiva","Stazione ferroviaria","Faro"],c:0,e:"La cattedrale era la chiesa principale della diocesi e spesso un edificio importante della città."},
+{q:"Che cosa si intende per 'borghesia' nelle città medievali?",a:["Gruppi di abitanti legati ad attività artigianali e commerciali","Soltanto famiglie di contadini servi","Esclusivamente monaci","Un gruppo di cavalieri nomadi"],c:0,e:"Con la crescita urbana acquistarono importanza mercanti, artigiani e altri abitanti delle città."},
+{q:"Quale evento è spesso usato per indicare la fine convenzionale del Medioevo?",a:["La scoperta europea dell’America nel 1492","La caduta dell’Impero romano nel 476","L’incoronazione di Carlo Magno nell’800","La prima Crociata nel 1096"],c:0,e:"Il 1492 è una data convenzionale spesso usata per segnare il passaggio all’età moderna."}
+];
+
+const categoryRanges = [["Alto Medioevo",0,3],["Feudalesimo e castelli",4,9],["Vita quotidiana e cultura",10,12],["Città e commerci",13,16],["Religioni e imperi",17,22],["Città e commerci",23,26],["Crociate e crisi",27,32],["Vita quotidiana e cultura",33,36],["Religioni e imperi",37,38],["Crociate e crisi",39,39]];
+questions.forEach((q,i)=>{q.category=(categoryRanges.find(r=>i>=r[1]&&i<=r[2])||["Medioevo",i,i])[0]});
+const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+let index=0, coins=0, correct=0, answered=false, activeQuestions=shuffle(questions), mode="main", wrongAnswers=[];
+let dailyKey=new Date().toLocaleDateString("it-IT");
+const $=id=>document.getElementById(id);
+const storageGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const storageSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let owned=storageGet("sv_owned",[]), trophies=storageGet("sv_trophies",[]), best=storageGet("sv_best",0);
+let daily=storageGet("sv_daily",{date:dailyKey,count:0});if(daily.date!==dailyKey)daily={date:dailyKey,count:0};
+let dailyCount=daily.count;
+const reward=()=>mode==="challenge"?15:({easy:5,normal:10,hard:15}[$("difficulty").value]||10);
+const shop=[{id:"scribe",name:"Titolo: Scriba reale",cost:50},{id:"gold",name:"Cornice dorata",cost:100},{id:"crown",name:"Medaglia del sovrano",cost:150}];
+function updatePanels(){
+ $("shopItems").innerHTML=shop.map(it=>`<div class="shopitem"><span>${it.name}<br><b>${it.cost} 🪙</b></span><button data-buy="${it.id}" ${owned.includes(it.id)?"disabled":""}>${owned.includes(it.id)?"Sbloccato":"Compra"}</button></div>`).join("");
+ $("shopItems").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const it=shop.find(x=>x.id===b.dataset.buy);if(coins<it.cost){alert("Non hai abbastanza monete!");return}coins-=it.cost;owned.push(it.id);storageSet("sv_owned",owned);$("coinCount").textContent=coins;updatePanels()});
+ $("trophyList").innerHTML=trophies.length?trophies.map(t=>`<span class="trophy">${t}</span>`).join(""):'<span class="small">Nessun trofeo ancora: continua a giocare!</span>';
+ $("trophyText").textContent=`${trophies.length} trofei conquistati.`;
+ $("dailyText").textContent=`Risposte corrette oggi: ${dailyCount}/5`;$("dailyProgress").style.width=Math.min(100,dailyCount/5*100)+"%";
+ $("reviewBtn").disabled=!wrongAnswers.length;$("reviewBtn").textContent=`Ripassa gli errori (${wrongAnswers.length})`;
+ $("reviewText").textContent=wrongAnswers.length?`Hai ${wrongAnswers.length} domande da ripassare.`:"Non hai ancora errori da ripassare.";
+ $("bestScore").textContent=best?`Il tuo record: ${best}/40 risposte corrette.`:"Il tuo record: non ancora registrato.";
+}
+function addTrophy(t){if(!trophies.includes(t)){trophies.push(t);storageSet("sv_trophies",trophies)}}
+function render(){
+ answered=false;const item=activeQuestions[index];$("counter").textContent=`${mode==="challenge"?"SFIDA FINALE":mode==="review"?"RIPASSO":"DOMANDA"} ${index+1} DI ${activeQuestions.length}`;
+ $("score").textContent=`${correct} risposte corrette`;$("progress").style.width=`${index/activeQuestions.length*100}%`;
+ $("question").textContent=item.q;$("answers").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";
+ $("hint").textContent=mode==="review"?"Ripassa con calma: prova a ricordare la spiegazione.":"Scegli una risposta.";
+ $("next").disabled=true;$("next").textContent=index===activeQuestions.length-1?"Vedi il risultato →":"Prossima domanda →";
+ item.displayOptions=shuffle(item.a.map((text,i)=>({text,correct:i===item.c})));
+ item.displayOptions.forEach((opt,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+opt.text;b.onclick=()=>choose(i,b);$("answers").appendChild(b)});
+}
+function choose(choice,button){
+ if(answered)return;answered=true;const item=activeQuestions[index],buttons=[...$("answers").children],selected=item.displayOptions[choice],correctIndex=item.displayOptions.findIndex(o=>o.correct);
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===correctIndex)b.classList.add("correct")});
+ const fb=$("feedback");
+ if(selected.correct){const gain=reward();coins+=gain;correct++;$("coinCount").textContent=coins;
+  if(mode!=="review"){dailyCount=Math.min(5,dailyCount+1);daily={date:dailyKey,count:dailyCount};storageSet("sv_daily",daily)}
+  fb.className="feedback show good";fb.textContent=`✨ Risposta corretta! Hai guadagnato ${gain} monete. ${item.e}`;
+ }else{button.classList.add("wrong");if(!wrongAnswers.some(q=>q.q===item.q))wrongAnswers.push(item);fb.className="feedback show bad";fb.textContent="Non proprio! La risposta giusta è: "+item.a[item.c]+". "+item.e}
+ $("score").textContent=`${correct} risposte corrette`;$("hint").textContent="Risposta registrata.";$("next").disabled=false;updatePanels();
+}
+$("next").onclick=()=>{if(index<activeQuestions.length-1){index++;render()}else finish()};
+function finish(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");const pct=Math.round(correct/activeQuestions.length*100);
+ if(mode==="main"){if(correct>best){best=correct;storageSet("sv_best",best)}if(correct>=10)addTrophy("🥉 10 risposte giuste");if(correct>=20)addTrophy("🥈 20 risposte giuste");if(correct>=30)addTrophy("🥇 30 risposte giuste");if(correct===40)addTrophy("💎 Quiz perfetto")}
+ else if(mode==="challenge"&&correct>=8)addTrophy("⚔️ Campione della sfida");
+ let msg=pct>=85?"Straordinario! Sei un vero esperto del Medioevo.":pct>=65?"Ottimo lavoro! Conosci già molte cose sul Medioevo.":pct>=40?"Bel tentativo! Ripassando un po’ diventerai sempre più bravo.":"Hai fatto il primo passo: riprova e accumula altre monete!";
+ $("resultText").textContent=`Hai risposto correttamente a ${correct} domande su ${activeQuestions.length} (${pct}%). Hai raccolto ${coins} monete. ${msg}`;$("progress").style.width="100%";updatePanels();
+}
+function startSet(set,newMode){activeQuestions=shuffle(set);mode=newMode;index=0;correct=0;if(newMode!=="review")wrongAnswers=wrongAnswers.slice();$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render()}
+function restart(){coins=0;$("coinCount").textContent="0";startSet(questions,"main")}
+$("reviewBtn").onclick=()=>{if(wrongAnswers.length)startSet(wrongAnswers,"review")};
+$("categoryBtn").onclick=()=>{
+ const cat=$("categorySelect").value;
+ const set=cat==="all"?questions:questions.filter(q=>q.category===cat);
+ const overlay=$("loadingOverlay");
+ $("categoryBtn").disabled=true;
+ overlay.classList.add("show");
+ // Le domande vengono pescate e mescolate dal quiz disponibile: nessuna API e nessun costo.
+ setTimeout(()=>{
+  overlay.classList.remove("show");
+  $("categoryBtn").disabled=false;
+  startSet(set,"category");
+ },8000);
+};
+$("challengeBtn").onclick=()=>startSet(shuffle(questions).slice(0,10),"challenge");
+updatePanels();render();
+
+</script>
+<footer style="max-width:1320px;margin:24px auto 4px;text-align:center;color:#d8d3c9;font-size:14px;font-weight:700;">Gioco creato con AI da Tancredi_Dev ✨</footer>\n</body></html>
